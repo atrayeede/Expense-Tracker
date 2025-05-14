@@ -1,0 +1,311 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Open+Sans:wght@300;400&display=swap");
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus {
+  caret-color: #2a5298 !important; 
+  background-color: white !important;
+  color: #333 !important;
+}
+:root {
+
+    --box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+    --primary-color: #9fdcff;
+    --secondary-color: #e7e7e7;
+    --accent-color: #ff6b6b;
+    --hover-color: #32cbe6;
+    --income-background: #bcd0fc;
+    --expense-background: #57b8ec;
+    --section-background: #f9f9f9;
+    --fade-in-duration: 0.5s;
+    --text-color: #333;
+    --background-gradient: linear-gradient(-45deg, #1e3c72, #2a5298, #6dd5ed, #ffffff);
+} 
+
+/* .dark-mode {
+    --primary-color: #4a90e2;
+    --secondary-color: #444;
+    --accent-color: #e74c3c;
+    --hover-color: #1e90ff;
+    --income-background: #1b1f3a;
+    --expense-background: #2c3e50;
+    --section-background: #222;
+    --text-color: #f1f1f1;
+    --background-gradient: linear-gradient(-45deg, #121212, #1a1a1a, #2a2a2a, #000000);
+} */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--background-gradient);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    font-family: "Poppins", sans-serif;
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    transition: background 0.5s ease, color 0.5s ease;
+} 
+/* .dark-mode-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--primary-color);
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s;
+}
+
+.dark-mode-toggle:hover {
+    background: var(--hover-color);
+} */
+
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+h2 {
+    color: white;
+    text-align: center;
+    font-size: 2.5rem;
+}
+
+.container {
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 20px;
+    background: var(--section-background);
+    border-radius: 10px;
+    box-shadow: var(--box-shadow);
+    position: relative;
+    overflow: hidden;
+    background: var(--section-background);
+}
+
+/* .container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 300%;
+    height: 300%;
+    background: url("texture2.png");
+    opacity: 0.2;
+    animation: moveClouds 30s linear infinite;
+    z-index: 0;
+} */
+
+@keyframes moveClouds {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+}
+
+.list {
+    padding-left: 0;
+    font-family: "Poppins", sans-serif;
+    font-size: 16px;
+}
+
+.list li {
+    background-color: var(--section-background);
+    border-radius: 8px;
+    box-shadow: var(--box-shadow);
+    border-left: 5px solid var(--primary-color);
+    margin-bottom: 10px;
+    padding: 10px;
+    list-style-type: none; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    opacity: 0;
+    animation: fadeIn var(--fade-in-duration) forwards;
+    transition: background 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.list li.plus {
+    background-color: var(--income-background);
+}
+
+.list li.minus {
+    background-color: var(--expense-background);
+    border-left-color: var(--accent-color);
+}
+
+.list li:hover {
+    transform: scale(1.03);
+    background-color: #f0f0f0;
+}
+
+
+.list li.new-entry {
+    border-left: 5px solid var(--hover-color);
+    animation: highlightNew 1s ease-in-out;
+}
+
+@keyframes highlightNew {
+    0% {
+        background-color: rgba(243, 104, 224, 0.2);
+    }
+
+    100% {
+        background-color: var(--section-background);
+    }
+}
+
+ .chart-container {
+    width: 100%;
+    height: 400px;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: var(--box-shadow);
+    background: white;
+    transition: all 0.5s ease-in-out;
+    font-family: "Poppins", sans-serif;
+}
+
+canvas {
+    width: 100% !important;
+    height: 350px !important;
+    transition: transform 0.5s ease;
+    border-radius: 10px;
+}
+
+.chart-container.updated {
+    transform: scale(1.02);
+    animation: highlightChart 0.5s ease-in-out;
+}
+
+@keyframes highlightChart {
+    0% {
+        background-color: rgba(255, 159, 243, 0.2);
+    }
+
+    100% {
+        background-color: var(--section-background);
+    }
+}
+
+.chart-container canvas {
+    background: linear-gradient(to top, #ffffff, #5c94e8, #c7f7ff);
+}
+
+
+#filterCategory {
+    width: 100%;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid var(--primary-color);
+    margin-bottom: 15px;
+    font-size: 16px;
+    background: white;
+    font-family: "Poppins", sans-serif;
+} 
+
+.form-control {
+    margin-bottom: 20px;
+}
+
+/* input[type="text"],
+input[type="number"],
+input[type="date"] {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid var(--secondary-color);
+    font-size: 16px;
+    font-family: "Poppins", sans-serif;
+} */
+
+.form-control input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid var(--input-border);
+    border-radius: 6px;
+    font-size: 16px;
+    transition: all 0.3s;
+    /* Critical cursor visibility properties */
+    background-color: white;
+    color: #333;
+    caret-color: var(--primary);
+  }
+
+.form-control input:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.2);
+  }
+  
+.form-control label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+.btn {
+    width: 100%;
+    background: var(--primary-color);
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+    font-family: "Poppins", sans-serif;
+}
+
+.btn:hover {
+    background: var(--hover-color);
+}
+
+
+@media screen and (max-width: 768px) {
+    .container {
+        width: 90%;
+        padding: 10px;
+    }
+
+    .chart-container {
+        height: 300px;
+    }
+}
